@@ -1,0 +1,354 @@
+\chapter{Contexte Général du Projet}
+\section{Présentation générale de l'organisme d'accueil: Linsoft}
+\subsection{Identité}
+\begin{itemize}
+\item Intégrateur IT majeur en région MEA (Tunisie, Maroc, Algérie, Libye)
+\item Spécialiste des technologies open source depuis 2010
+\item Positionnement : conseiller indépendant en transformation numérique
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.3\textwidth]{linsoft_logo.jpg}
+\caption{Logo Linsoft}
+\label{fig:logo}
+\end{figure}
+
+\subsection{Expertises clés}
+\subsubsection{Services principaux}
+\begin{itemize}
+\item \textbf{Consulting} : Accompagnement complet SI (conception à exploitation)
+\item \textbf{Support} : Centre opérationnel 24/7 avec TAM dédié
+\item \textbf{Intégration} : Solutions open source sur mesure
+\item \textbf{Formation} : Certifications Red Hat et AWS
+\end{itemize}
+
+\subsubsection{Valeur ajoutée}
+\begin{itemize}
+\item Approche vendor-neutral
+\item Expertise certifiée
+\item Transfert de compétences
+\end{itemize}
+
+\subsection{Ecosystème}
+\begin{itemize}
+\item \textbf{Clients} : Secteurs public/privé, éducation, gouvernement
+\item \textbf{Partenaires} : Red Hat, AWS, Linux Foundation
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{partners.png}
+\caption{Réseau partenarial}
+\label{fig:partenaires}
+\FloatBarrier
+\end{figure}
+\section{Présentation du projet}
+
+\subsection{Objectif}
+Développer une application web de gestion de stock pour Linsoft permettant :
+\begin{itemize}
+\item Suivi en temps réel des niveaux de stock
+\item Génération de rapports analytiques
+\item Traçabilité complète des mouvements
+\end{itemize}
+
+\subsection{Public cible}
+\begin{itemize}
+\item Administrateurs (gestion globale)
+\item Gestionnaires (opérations quotidiennes)
+\item Utilisateurs (consultation/commandes)
+\end{itemize}
+
+\subsection{Besoins fonctionnels}
+\begin{table}[H]
+\caption{Besoins fonctionnels} \\
+\centering
+\begin{tabular}{|p{3cm}|p{9cm}|}
+\hline
+\rowcolor{gray!20} \textbf{Fonctionnalité} & \textbf{Description} \\
+\hline
+Authentification & Gestion des accès (inscription/connexion) \\
+\hline
+Gestion produits & CRUD complet des articles en stock \\
+\hline
+Mouvements & Historique des entrées/sorties \\
+\hline
+Chatbot & Interface conversationnelle pour requêtes \\
+\hline
+OCR contrats & Extraction automatique des données \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Besoins non-fonctionnels}
+\begin{itemize}
+\item Performance : Temps réponse < 500ms
+\item Sécurité : Protection des données RGPD
+\item Disponibilité : 99.9\% uptime
+\item UX : Interface responsive et intuitive
+\end{itemize}
+
+\subsection{Stack technique}
+\begin{table}[H]
+\caption{Stack technique} \\
+\centering
+\begin{tabular}{|p{2.8cm}|p{4.5cm}|p{5.5cm}|p{3cm}|}
+\hline
+\rowcolor{gray!20} \textbf{Composant} & \textbf{Technologie} & \textbf{Explication} & \textbf{Fondé par} \\
+\hline
+Frontend & React/TypeScript\textsuperscript{\cite{reactMeta,typescript2024}} & React permet de construire des interfaces utilisateur dynamiques, tandis que TypeScript ajoute un typage statique pour plus de fiabilité. & Meta / Microsoft \\
+\hline
+Backend & Quarkus/Java\textsuperscript{\cite{quarkusRedHat}} & Quarkus est un framework Java conçu pour les microservices cloud-natifs, avec des temps de démarrage rapides et une faible empreinte mémoire. & Red Hat \\
+\hline
+Base de données & PostgreSQL\textsuperscript{\cite{postgresql2024}} & PostgreSQL est un système de gestion de base de données relationnelle robuste, extensible et open-source. & PostgreSQL Global Development Group \\
+\hline
+DevOps & Docker, Kubernetes\textsuperscript{\cite{docker2019,kubernetesDocs,dockerHub2024}} & Docker permet de créer des conteneurs légers pour les applications, et Kubernetes les orchestre à grande échelle. & Docker Inc. / Google \\
+\hline
+IA & Python (OCR + Chatbot)\textsuperscript{\cite{python2024}} & Python est utilisé pour la reconnaissance optique de caractères (OCR) et le développement de chatbots intelligents. & Python Software Foundation \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Méthodologie}
+\begin{itemize}
+\item Approche Agile (Scrum)\textsuperscript{\cite{agileScrum2020}}
+\item Cycles de 2 semaines
+\item Outils : Jira, GitHub Projects
+\end{itemize}
+
+
+\section{Conteneurisation avec Docker}
+
+\subsection{Origines et principe}
+Inspirée des conteneurs maritimes, la conteneurisation logicielle a été popularisée par Docker en 2010\textsuperscript{\cite{docker2019}}. Elle permet d'isoler des applications avec leurs dépendances dans des environnements légers et portables.
+
+\subsection{Docker : Définition}
+Technologie de conteneurisation qui :
+\begin{itemize}
+\item Simplifie la gestion des dépendances
+\item Fonctionne sur Linux/Windows/Mac
+\item Diffère fondamentalement de la virtualisation
+\end{itemize}
+
+\subsection{Conteneurisation vs Virtualisation}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{cont.png}
+\caption{Comparaison architecturelle}
+\label{fig:comparaison}
+\end{figure}
+
+\textbf{Comparaison entre Conteneurs et Machines Virtuelles}
+
+\begin{itemize}
+\item \textbf{Performance}
+\begin{itemize}
+\item Les conteneurs sont légers (en Mo) et se lancent très rapidement.
+\item Les machines virtuelles sont plus lourdes (en Go) et leur démarrage est plus lent.
+\end{itemize}
+
+\item \textbf{Isolation}
+\begin{itemize}
+\item L'isolation des conteneurs se fait au niveau des processus.
+\item L'isolation des machines virtuelles s'effectue au niveau d’un système complet.
+\end{itemize}
+
+\item \textbf{Scalabilité}
+\begin{itemize}
+\item Les conteneurs offrent une haute scalabilité grâce à une création quasi instantanée.
+\item Les machines virtuelles ont une scalabilité limitée en raison de leur consommation importante de ressources.
+\end{itemize}
+\end{itemize}
+
+\subsection{Concepts clés}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Consepts.png}
+\caption{Écosystème Docker}
+\label{fig:concepts}
+\end{figure}
+
+\subsubsection{Images}
+Modèles immuables utilisés pour créer des conteneurs. Comparable à une classe en POO.
+
+\subsubsection{Dockerfile}
+Script de construction d'images contenant :
+\begin{itemize}
+\item La base image
+\item Les dépendances
+\item La configuration
+\end{itemize}
+
+\subsection{Docker Hub}
+Plateforme centrale offrant :
+\begin{itemize}
+\item Registre d'images publiques/privées
+\item Partage et distribution de conteneurs
+\item Intégration avec les workflows CI/CD
+\end{itemize}
+\section{Déploiement sur Kubernetes}
+
+\subsection{Qu'est-ce que Kubernetes ?}
+Plateforme open source d'orchestration de conteneurs, développée par Google, permettant d'automatiser le déploiement, la mise à l'échelle et la gestion des applications conteneurisées\textsuperscript{\cite{kubernetesDocs}}.
+
+\subsection{Pourquoi Utiliser Kubernetes ?}
+\begin{itemize}
+\item \textbf{Flexibilité} : Gestion simplifiée des ressources, stockage et réseau
+\item \textbf{Scalabilité} : Gère des milliers de conteneurs et mise à l'échelle automatique
+\item \textbf{Abstraction de l'infrastructure} : Portabilité entre cloud et on-premise
+\end{itemize}
+
+\subsection{Qu'est-ce qu'un cluster Kubernetes ?}
+Groupe de nœuds (nodes) exécutant des applications conteneurisées, assurant haute disponibilité et répartition de charge.
+
+\subsection{Composition d'un cluster Kubernetes}
+\subsubsection{Master Node (Plan de contrôle)}
+\begin{itemize}
+\item \textbf{API Server} : Point d'entrée pour les requêtes
+\item \textbf{Etcd} : Base de données pour la configuration du cluster
+\item \textbf{Controller Manager \& Scheduler} : Gère l'état et planifie les pods
+\end{itemize}
+
+\subsubsection{Worker Nodes (Nœuds de travail)}
+\begin{itemize}
+\item \textbf{Kubelet} : Exécute les conteneurs dans les pods
+\item \textbf{Kube-proxy} : Gère la communication réseau
+\item \textbf{Container Runtime} (Docker, containerd) : Lance les conteneurs
+\end{itemize}
+
+\subsection{Utilisation de Kubernetes pour Linsoft Stock}
+Pour le projet Linsoft Stock, nous avons utilisé Kubernetes pour déployer et gérer notre application. Kubernetes nous a permis de simplifier le déploiement en automatisant la gestion des conteneurs, tout en offrant une interface robuste pour le contrôle des ressources et des déploiements.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.3\textwidth]{images.png}
+\caption{Logo Kubernetes}
+\label{fig:logo_kubernetes}
+\end{figure}
+
+
+\section*{Conclusion}
+Ce chapitre a été consacré à la présentation de l'entreprise d'accueil \textbf{LinSoft} et à la présentation du cahier des charges de l'application \textbf{Linsoft Stock}. 
+Ce chapitre a clarifié aussi les concepts de Docker et Kubernetes, essentiels pour la conteneurisation et le déploiement de notre application Linsoft Stock. Ces technologies nous permettent d'assurer une gestion efficace et scalable de notre plateforme. Le chapitre suivant portera sur l'étude préalable pour définir les besoins spécifiques du projet.
+\chapter{Étude Préalable}
+
+\section{Introduction}
+L’étude préalable constitue une phase essentielle dans le développement d’un système informatique. Elle permet d’analyser les méthodes existantes, de relever les insuffisances et de proposer une solution adaptée. Ce chapitre présente l’étude du système \textbf{LINSOFT STOCK} à travers l’analyse de l’existant, sa critique et une proposition d’amélioration.
+
+\section{Analyse de l’existant}
+Le système actuel repose sur des méthodes manuelles et des outils dépassés, entraînant plusieurs problèmes :
+\begin{itemize}
+\item \textbf{Saisie manuelle} : Source d’erreurs et perte de temps.
+\item \textbf{Manque de visibilité} : Suivi du stock difficile sans centralisation.
+\item \textbf{Données non synchronisées} : Incohérences entre départements.
+\item \textbf{Reporting manuel} : Processus lent et peu fiable.
+\end{itemize}
+
+\section{Critique de l’existant}
+Les limites observées sont :
+\begin{enumerate}
+\item Erreurs fréquentes liées à la saisie manuelle.
+\item Difficulté d’accès à l’information en temps réel.
+\item Incohérences inter-départements.
+\item Reporting inefficace et non automatisé.
+\item Manque de traçabilité des mouvements de stock.
+\end{enumerate}
+
+\section{Solution proposée}
+Pour remédier à ces faiblesses, une \textbf{application web de gestion des stocks} est envisagée. Elle sera basée sur une architecture microservices, garantissant performance, évolutivité et ergonomie. Les principales fonctionnalités incluront :
+\begin{itemize}
+\item Gestion centralisée et temps réel.
+\item Synchronisation des données.
+\item Reporting automatisé.
+\item Traçabilité complète.
+\item Chatbot intégré pour les consultations rapides.
+\end{itemize}
+
+
+\section{Méthodologie et Environnement du Travail}
+
+\subsection{Introduction}
+Ce chapitre présente la méthodologie adoptée pour le projet \textbf{Linsoft Stock}, son backlog, ainsi que l’environnement et l’architecture de développement.
+
+\subsection{Choix Méthodologique}
+Nous avons choisi une approche agile, notamment la méthode \textbf{Scrum}, en raison de sa flexibilité et de son adaptation aux changements en cours de développement.
+
+\subsubsection{Comparaison Agile vs Classique}
+\begin{longtable}{|p{4cm}|p{5cm}|p{5cm}|}
+\caption{Classique vs Agile} \\
+\hline
+\rowcolor[HTML]{C0C0C0} \textbf{Aspect} & \textbf{Classique} & \textbf{Agile} \\
+\hline
+\endfirsthead
+\multicolumn{3}{c}{\textit{Suite de la table précédente}} \\
+\hline
+\rowcolor[HTML]{C0C0C0} \textbf{Aspect} & \textbf{Classique} & \textbf{Agile} \\
+\hline
+\endhead
+\hline
+Déroulement & Linéaire, séquentiel & Itératif, incrémental \\
+\hline
+Flexibilité & Rigide & Très adaptable \\
+\hline
+Planification & Fixe, en amont & Continue, à chaque sprint \\
+\hline
+Livraison & En fin de projet & À chaque itération \\
+\hline
+\end{longtable}
+
+\subsection{Méthode SCRUM}
+\textbf{Scrum} permet une livraison rapide et continue de fonctionnalités. Chaque sprint dure 2 semaines, suivi d’une revue et d’une rétrospective.
+
+\begin{itemize}
+\item \textbf{Backlog de Sprint} : Liste priorisée des fonctionnalités.
+\item \textbf{Avantages} : Feedback rapide, flexibilité, qualité continue.
+\end{itemize}
+
+\subsection{Rôles SCRUM}
+\begin{longtable}{|p{4cm}|p{10cm}|}
+\caption{Rôles Scrum} \\
+\hline
+\rowcolor[HTML]{C0C0C0} \textbf{Rôle} & \textbf{Responsabilités} \\
+\hline
+\endfirsthead
+\rowcolor[HTML]{C0C0C0} \textbf{Rôle} & \textbf{Responsabilités} \\
+\hline
+\endhead
+Product Owner & Définition des besoins et priorisation. \\
+\hline
+Scrum Master & Suivi méthodologique et résolution des blocages. \\
+\hline
+Développeurs & Développement, test, et participation aux rituels Scrum. \\
+\hline
+\end{longtable}
+
+
+\subsection{Chronogramme}
+Le projet s’étale sur 4 mois avec des sprints de 2-3 semaines(Selon la difficulté et la complexité de la tache).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{crono.png}
+\caption{Chronogramme du projet}
+\end{figure}
+
+\subsection{Suivi avec Trello}
+\textbf{Trello} est utilisé pour suivre les tâches via un tableau partagé :
+
+\begin{itemize}
+\item \textbf{To-do} : Tâches à faire
+\item \textbf{Doing} : En cours
+\item \textbf{Done} : Terminées
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{cyclevie.png}
+\caption{Cycle de Vie d'une Tâche dans Trello}
+\end{figure}
+
+\subsection{Environnement Matériel}
+
+\begin{longtable}{|p{7cm}|p{8cm}|}
+\caption{Caractéristiques de l'environnement matériel}
